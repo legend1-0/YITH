@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Request an in-home rehabilitation consultation with YITH Geriatrics Rehab and Well-Being Services."
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="images/yith-favicon.png"
+    />
+    <link rel="apple-touch-icon" href="images/yith-favicon.png" />
+    <title>Schedule a Visit | YITH</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="booking.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span
+          ><i class="bi bi-heart-pulse"></i> In-home rehabilitation and
+          well-being services</span
+        ><span><i class="bi bi-award"></i> PT, DPT, CLT</span>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html"
+          ><img
+            src="images/yith-new-logo.png"
+            alt="YITH Geriatrics Rehab and Well-Being Services logo"
+          /><span
+            ><strong>YITH</strong
+            ><small>Geriatrics Rehab & Well-Being</small></span
+          ></a
+        ><a class="button button-small header-cta" href="index.html"
+          ><i class="bi bi-arrow-left"></i> Back to Home</a
+        >
+      </div>
+    </header>
+    <main>
+      <section class="page-hero booking-hero">
+        <div class="container">
+          <div class="eyebrow light"><span></span> LET’S GET STARTED</div>
+          <h1>Schedule a consultation.</h1>
+          <p>
+            Share a few details and our team will contact you to discuss your
+            request and possible next steps. Submitting this form is a request,
+            not a confirmed appointment.
+          </p>
+        </div>
+      </section>
+      <section class="booking-area">
+        <div class="container booking-layout">
+          <aside class="booking-aside">
+            <h2>We’re here to help.</h2>
+            <p>
+              Tell us a little about the support you’re looking for. We’ll
+              follow up to discuss availability and the best next step.
+            </p>
+            <div>
+              <i class="bi bi-telephone"></i
+              ><span
+                ><small>CALL US</small
+                ><strong
+                  ><a href="tel:+14055030200">(405) 503-0200</a></strong
+                ></span
+              >
+            </div>
+            <div>
+              <i class="bi bi-envelope"></i
+              ><span
+                ><small>EMAIL</small
+                ><strong>admin@yithgerirehab.com</strong></span
+              >
+            </div>
+            <p class="form-note">
+              Please do not include highly sensitive medical information in this
+              form.
+            </p>
+          </aside>
+          <div class="booking-panel">
+            <div class="booking-panel-head">
+              <span>CONSULTATION REQUEST</span
+              ><span class="secure-label"
+                ><i class="bi bi-lock"></i> Private inquiry</span
+              >
+            </div>
+
+            <form
+              id="bookingForm"
+              action="https://formspree.io/f/xpqkwadw"
+              method="POST"
+            >
+              <input
+                type="hidden"
+                name="_subject"
+                value="New YITH Consultation Request"
+              />
+              <div class="form-grid">
+                <label
+                  >Full name<input
+                    type="text"
+                    name="full_name"
+                    autocomplete="name"
+                    required /></label
+                ><label
+                  >Email address<input
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    required /></label
+                ><label
+                  >Phone number<input
+                    type="tel"
+                    name="phone"
+                    autocomplete="tel"
+                    required /></label
+                ><label
+                  >Service you’re interested in<select
+                    name="service_type"
+                    required
+                  >
+                    <option value="">Choose a service</option>
+                    <option>Geriatric rehabilitation / physical therapy</option>
+                    <option>Lymphedema management</option>
+                    <option>Post-cancer rehabilitation</option>
+                    <option>Post-operative rehabilitation</option>
+                    <option>Home safety assessment</option>
+                    <option>Balance and mobility training</option>
+                    <option>Aquatic therapy (home pool required)</option>
+                    <option>Brain injury / TBI rehabilitation</option>
+                    <option>Virtual visit</option>
+                    <option>Not sure yet</option>
+                  </select></label
+                ><label
+                  >Preferred date<input
+                    type="date"
+                    name="preferred_date"
+                    id="preferredDate" /></label
+                ><label
+                  >Preferred contact method<select name="contact_preference">
+                    <option>Email</option>
+                    <option>Phone call</option>
+                    <option>Text message</option>
+                  </select></label
+                ><label class="full-field"
+                  >City / area for service<input
+                    type="text"
+                    name="service_area"
+                    placeholder="e.g. Yukon, Edmond, Oklahoma City" /></label
+                ><label class="full-field"
+                  >How can we help? <span class="optional">(optional)</span
+                  ><textarea
+                    name="message"
+                    rows="4"
+                    placeholder="Briefly tell us what kind of support you are looking for."
+                  ></textarea>
+                </label>
+              </div>
+              <label class="consent"
+                ><input
+                  type="checkbox"
+                  name="consent"
+                  value="I agree to be contacted by YITH about this inquiry"
+                  required
+                /><span
+                  >I agree that YITH may contact me about this consultation
+                  request.</span
+                ></label
+              ><button
+                class="button button-primary submit-button"
+                type="submit"
+              >
+                Send consultation request <i class="bi bi-arrow-up-right"></i>
+              </button>
+              <p class="form-note">
+                Your appointment is not booked until YITH contacts you and
+                confirms the details.
+              </p>
+            </form>
+            <div
+              class="booking-success"
+              id="bookingSuccess"
+              hidden
+              role="status"
+            >
+              <i class="bi bi-check-circle-fill"></i>
+              <h2>Thank you. Your request has been sent.</h2>
+              <p>
+                YITH will review your inquiry and contact you to discuss next
+                steps. If you need immediate assistance, call
+                <a href="tel:+14055030200">(405) 503-0200</a>
+              </p>
+              <a class="button button-primary" href="index.html"
+                >Return to Home</a
+              >
+            </div>
+            <p class="form-error" id="formError" hidden role="alert">
+              We couldn’t send your request right now. Please try again or call
+              <a href="tel:+14055030200">(405) 503-0200</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="index.html"
+            ><img
+              src="images/yith-new-logo.png"
+              alt="YITH Geriatrics Rehab and Well-Being Services logo"
+            /><span
+              ><strong>YITH</strong
+              ><small>Geriatrics Rehab & Well-Being</small></span
+            ></a
+          >
+          <p>
+            Helping older adults and individuals in recovery move with
+            confidence, maintain independence and feel supported at home.
+          </p>
+          <p class="footer-credential">PT, DPT, CLT</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="about.html">About YITH</a><a href="#services">Our Services</a
+          ><a href="#faq">FAQs</a><a href="workshop.html">Workshops</a>
+        </div>
+        <div>
+          <h3>Specialized Care</h3>
+          <a href="lymphedema.html">Lymphedema & Post-Cancer</a
+          ><a href="geriatric-rehab.html">Geriatric & Post-Op Rehab</a
+          ><a href="providers.html">For Healthcare Providers</a
+          ><a href="booking.html">Book a Visit</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href="tel:+14055030200">(405) 503-0200</a
+          ><a href="mailto:admin@yithgerirehab.com">admin@yithgerirehab.com</a
+          ><span>Serving central Oklahoma</span>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href="tel:+14055030200">(405) 503-0200</a>
+          <a href="mailto:admin@yithgerirehab.com">admin@yithgerirehab.com</a>
+          <span>Serving central Oklahoma</span>
+        </div>
+
+        <div>
+          <h3>Business Hours</h3>
+          <span>Monday – Friday: 4:00 PM – 7:00 PM</span>
+          <span>Saturday: 9:00 AM – 5:00 PM</span>
+          <span>Sunday: Closed</span>
+          <span>Christmas Day (December 25): Closed</span>
+          <span>New Year's Day (January 1): Closed</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          <span
+            >© 2026 YITH Geriatrics Rehab and Well-Being Services. All rights
+            reserved.</span
+          ><span>Care with compassion. Movement with purpose.</span>
+        </div>
+      </div>
+    </footer>
+    <script src="booking.js"></script>
+  </body>
+</html>
