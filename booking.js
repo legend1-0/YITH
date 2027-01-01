@@ -1,38 +1,25 @@
-const steps = document.querySelectorAll(".step");
-const stepIndicators = document.querySelectorAll(".steps span");
-const nextBtns = document.querySelectorAll(".next");
-const backBtns = document.querySelectorAll(".back");
-const form = document.getElementById("bookingForm");
-const confirmation = document.querySelector(".confirmation");
-
-let currentStep = 0;
-
-function updateSteps() {
-  steps.forEach((step, index) => {
-    step.classList.toggle("active", index === currentStep);
-    stepIndicators[index].classList.toggle("active", index === currentStep);
-  });
-}
-
-nextBtns.forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (currentStep < steps.length - 1) {
-      currentStep++;
-      updateSteps();
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('bookingForm');
+  const success = document.getElementById('bookingSuccess');
+  const error = document.getElementById('formError');
+  const date = document.getElementById('preferredDate');
+  if (date) date.min = new Date().toISOString().split('T')[0];
+  if (!form) return;
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    error.hidden = true;
+    const submit = form.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    submit.innerHTML = 'Sending request…';
+    try {
+      const response = await fetch(form.action, {method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+      if (!response.ok) throw new Error('Submission failed');
+      form.hidden = true;
+      success.hidden = false;
+    } catch (err) {
+      error.hidden = false;
+      submit.disabled = false;
+      submit.innerHTML = 'Send consultation request <i class="bi bi-arrow-up-right"></i>';
     }
   });
-});
-
-backBtns.forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (currentStep > 0) {
-      currentStep--;
-      updateSteps();
-    }
-  });
-});
-
-form.addEventListener("submit", e => {
-  form.style.display = "none";
-  confirmation.style.display = "block";
 });
