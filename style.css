@@ -1151,3 +1151,8 @@ button {
     animation: none;
   }
 }
+
+.round{
+  background-color: white;
+  border-radius: 50%;
+}
